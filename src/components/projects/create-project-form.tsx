@@ -25,6 +25,13 @@ export function CreateProjectForm({ userId }: Props) {
     setError(null);
     setLoading(true);
 
+    // Check if Supabase is configured
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      setError("Supabase is not configured. Please set up your environment variables.");
+      setLoading(false);
+      return;
+    }
+
     const res = await fetch("/api/projects", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
