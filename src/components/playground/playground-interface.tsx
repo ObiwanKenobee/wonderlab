@@ -33,7 +33,7 @@ function getDemoResponse(prompt: string): string {
 }
 
 export function PlaygroundInterface() {
-  const [selectedModelId, setSelectedModelId] = useState(AVAILABLE_MODELS[0]?.id ?? "");
+  const [selectedModelId, setSelectedModelId] = useState<string>(AVAILABLE_MODELS[0]?.id ?? "");
   const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -69,7 +69,7 @@ export function PlaygroundInterface() {
       <div className="space-y-6">
         <div>
           <label className="mb-2 block text-sm font-medium">Model</label>
-          <Select value={selectedModelId} onValueChange={setSelectedModelId}>
+          <Select value={selectedModelId} onValueChange={(value: string | null) => value && setSelectedModelId(value)}>
             <SelectTrigger>
               <SelectValue placeholder="Select a model" />
             </SelectTrigger>

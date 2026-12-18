@@ -16,10 +16,10 @@ const EXAMPLE_PROJECTS = [
 ];
 
 const STATUS_COLORS: Record<string, string> = {
-  ideation: "bg-lavender/10 text-[var(--lavender)] border-[var(--lavender)]/20",
-  "in-progress": "bg-[var(--cyan)]/10 text-[var(--cyan)] border-[var(--cyan)]/20",
-  completed: "bg-[var(--forest)]/10 text-[var(--forest)] border-[var(--forest)]/20",
-  published: "bg-[var(--gold)]/10 text-[var(--gold)] border-[var(--gold)]/20",
+  ideation: "text-[var(--lavender)] border-[var(--lavender)]/30",
+  "in-progress": "text-[var(--cyan)] border-[var(--cyan)]/30",
+  completed: "text-[var(--forest)] border-[var(--forest)]/30",
+  published: "text-[var(--gold)] border-[var(--gold)]/30",
 };
 
 export default function ProjectsPage() {
@@ -42,16 +42,10 @@ export default function ProjectsPage() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {EXAMPLE_PROJECTS.map((project) => (
-          <div
-            key={project.title}
-            className="flex flex-col rounded-xl border border-border/60 bg-card p-6"
-          >
+          <div key={project.title} className="flex flex-col rounded-xl border border-border/60 bg-card p-6">
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-semibold leading-snug">{project.title}</h3>
-              <Badge
-                variant="outline"
-                className={`shrink-0 text-xs capitalize ${STATUS_COLORS[project.status] ?? ""}`}
-              >
+              <Badge variant="outline" className={`shrink-0 text-xs capitalize ${STATUS_COLORS[project.status] ?? ""}`}>
                 {project.status.replace("-", " ")}
               </Badge>
             </div>
@@ -67,11 +61,10 @@ export default function ProjectsPage() {
 
       <div className="mt-16 rounded-2xl border border-[var(--forest)]/20 bg-[var(--forest)]/5 p-10 text-center">
         <h2 className="text-2xl font-bold">Start Your Own Project</h2>
-        <p className="mt-3 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Create an account to build, document and share your own AI-powered projects.
-          Private projects stay yours. Publish when you're ready.
+        <p className="mt-3 mx-auto max-w-xl text-muted-foreground leading-relaxed">
+          Create an account to build, document and share your own AI-powered projects. Private projects stay yours. Publish when you're ready.
         </p>
-        <Link href="/auth/signup" className="mt-6 inline-flex items-center gap-2">
+        <Link href="/auth/signup" className="mt-6 inline-block">
           <Button className="bg-[var(--forest)] text-white hover:bg-[var(--forest-light)] gap-2">
             Create your account <ArrowRight className="h-4 w-4" />
           </Button>
